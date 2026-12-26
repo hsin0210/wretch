@@ -163,27 +163,72 @@ dialog .row .btn{flex:1}
 .visitor{display:inline-flex;align-items:center;gap:7px;background:var(--surface-alt);border:1px solid var(--border);
   border-radius:999px;padding:6px 13px;font-size:13px;font-weight:500}
 
-/* music */
-.embed-wrap{margin:4px 0 14px}
-.embed-frame{position:relative;border-radius:12px;overflow:hidden;background:var(--night);aspect-ratio:16/9}
-.embed-frame.sp{aspect-ratio:auto;height:152px;background:transparent}
-.embed-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* music：右下角子母畫面迷你播放器 */
+.pip{position:fixed;right:14px;z-index:60;width:min(322px,calc(100vw - 20px));color:var(--on-night);
+  bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:rgba(10,17,32,.95);border:1px solid rgba(56,189,248,.45);border-radius:18px;
+  box-shadow:0 18px 44px rgba(2,6,16,.45);backdrop-filter:blur(10px);overflow:hidden}
+.pip[hidden],.pip-ball[hidden],.pip-list[hidden]{display:none}
+.pip-head{display:flex;align-items:center;gap:8px;padding:9px 12px;cursor:grab;touch-action:none;
+  user-select:none;-webkit-user-select:none}
+.pip-head:active{cursor:grabbing}
+.pip-title{font-weight:900;letter-spacing:.14em;font-size:13px;white-space:nowrap}
+.pip-title .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#475569;
+  margin-right:7px;vertical-align:1px}
+.pip.playing .pip-title .dot{background:var(--rose);box-shadow:0 0 0 4px rgba(225,29,72,.22)}
+.pip-head .spacer{flex:1}
+.pip-icon-btn{border:1px solid rgba(168,189,214,.4);background:rgba(248,250,252,.06);color:var(--on-night);
+  border-radius:999px;min-height:32px;padding:5px 12px;font-size:12.5px;font-weight:700}
+.pip-icon-btn[aria-expanded="true"]{background:var(--rose);border-color:var(--rose);color:#fff}
+.pip-embed{position:relative;background:#05070c;aspect-ratio:16/9}
+.pip-embed.sp{aspect-ratio:auto;height:152px}
+.embed-slot{position:absolute;inset:0}
+.embed-slot[hidden]{display:none}
+.pip-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .embed-empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;
-  color:var(--on-night-dim);font-size:14px;line-height:1.8;padding:16px}
-.embed-src{margin:8px 2px 0;font-size:12.5px;color:var(--dim)}
+  color:var(--on-night-dim);font-size:13.5px;line-height:1.8;padding:16px}
+.embed-empty[hidden]{display:none}
+.pip-bar{display:flex;align-items:center;gap:10px;padding:10px 12px 12px}
+.pip-now{flex:1;min-width:0}
+.pip-track-name{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pip-track-src{font-size:12px;color:var(--on-night-dim);margin-top:2px;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.pip-track-src a{color:var(--sky)}
+.pip-controls{display:flex;align-items:center;gap:7px;flex:0 0 auto}
+.pip-ctl{width:36px;height:36px;border-radius:50%;border:1px solid rgba(168,189,214,.4);
+  background:rgba(248,250,252,.06);color:var(--on-night);display:grid;place-items:center;padding:0}
+.pip-ctl svg{width:19px;height:19px;fill:currentColor}
+.pip-ctl.main{width:46px;height:46px;background:var(--rose);border-color:var(--rose);color:#fff}
+.pip-ctl.main svg{width:24px;height:24px}
+.pip-list{border-top:1px solid rgba(168,189,214,.25);max-height:min(252px,42vh);overflow-y:auto;
+  padding:6px 8px 10px}
 .tracks{list-style:none;margin:0;padding:0}
-.tracks li{display:flex;gap:12px;align-items:center;padding:8px 8px;border-bottom:1px solid var(--surface-alt);
-  font-size:14px;line-height:1.55;border-radius:8px}
+.tracks li{display:flex;gap:10px;align-items:center;padding:7px 8px;
+  border-bottom:1px solid rgba(168,189,214,.16);font-size:13.5px;line-height:1.5;border-radius:8px}
 .tracks li:last-child{border-bottom:0}
-.tracks li.active{background:var(--surface-alt)}
-.tracks .no{color:var(--dim);font-size:12px;flex:0 0 26px}
+.tracks li[data-row]{cursor:pointer}
+.tracks li.active{background:rgba(56,189,248,.14)}
+.tracks .no{color:var(--on-night-dim);font-size:12px;flex:0 0 24px}
 .tracks .tname{min-width:0}
-.tracks .src{display:block;color:var(--dim);font-size:12px}
-.tracks .pending{margin-left:auto;flex:0 0 auto;color:var(--dim);font-size:12px}
-.play-track{margin-left:auto;flex:0 0 auto;border:1px solid var(--border);background:var(--surface-alt);
-  color:var(--text);border-radius:999px;padding:7px 14px;font-weight:700;font-size:13px;min-height:36px}
+.tracks .src{display:block;color:var(--on-night-dim);font-size:11.5px}
+.tracks .pending{margin-left:auto;flex:0 0 auto;color:var(--on-night-dim);font-size:12px}
+.play-track{margin-left:auto;flex:0 0 auto;border:1px solid rgba(168,189,214,.4);
+  background:rgba(248,250,252,.08);color:var(--on-night);border-radius:999px;
+  width:34px;height:34px;padding:0;font-size:13px;min-height:34px}
 .play-track[aria-pressed="true"]{background:var(--rose);border-color:var(--rose);color:#fff}
-footer{text-align:center;color:var(--dim);font-size:13px;padding:26px 16px 10px;line-height:1.9}
+.pip-ball{position:fixed;right:14px;z-index:60;width:58px;height:58px;border-radius:50%;padding:0;
+  bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:rgba(10,17,32,.95);border:2px solid var(--sky);color:var(--on-night);
+  box-shadow:0 12px 30px rgba(2,6,16,.45);display:grid;place-items:center;touch-action:none;cursor:grab}
+.pip-ball .eq{display:flex;gap:3px;align-items:flex-end;height:20px}
+.pip-ball .eq i{width:4px;height:6px;background:var(--sky);border-radius:2px}
+.pip-ball.playing .eq i{animation:eq .9s ease-in-out infinite}
+.pip-ball.playing .eq i:nth-child(2){animation-delay:.18s}
+.pip-ball.playing .eq i:nth-child(3){animation-delay:.36s}
+.pip-ball.playing .eq i:nth-child(4){animation-delay:.54s}
+@keyframes eq{0%,100%{height:6px}50%{height:19px}}
+@media (prefers-reduced-motion:reduce){.pip-ball.playing .eq i{animation:none;height:12px}}
+footer{text-align:center;color:var(--dim);font-size:13px;padding:26px 16px 96px;line-height:1.9}
 .intro-card{padding:32px 18px 28px}
 .profile .intro-role{margin-top:10px;color:var(--text);font-weight:700;letter-spacing:.1em}
 .profile .intro-line{margin-top:3px;letter-spacing:.06em}
@@ -193,8 +238,8 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:26px 16px 10px;
 <body>
 
 <div class="marquee" aria-label="站長的話"><div class="marquee-track">
-  <span>✦ 歡迎來到 HSIN.0210 的無名小站　Tech PM → Engineer　Explore · Savor · Discipline　🧊 P A T I E N C E　♪ 一進站就有音樂，歌單官方串流站內直接播　IG @hsin.0210　路過記得去留言板簽到喔</span>
-  <span aria-hidden="true">✦ 歡迎來到 HSIN.0210 的無名小站　Tech PM → Engineer　Explore · Savor · Discipline　🧊 P A T I E N C E　♪ 一進站就有音樂，歌單官方串流站內直接播　IG @hsin.0210　路過記得去留言板簽到喔</span>
+  <span>✦ 歡迎來到 HSIN.0210 的無名小站　Tech PM → Engineer　Explore · Savor · Discipline　🧊 P A T I E N C E　♪ 右下角子母畫面音樂盒，一進站就播，可拖曳、可縮小　IG @hsin.0210　路過記得去留言板簽到喔</span>
+  <span aria-hidden="true">✦ 歡迎來到 HSIN.0210 的無名小站　Tech PM → Engineer　Explore · Savor · Discipline　🧊 P A T I E N C E　♪ 右下角子母畫面音樂盒，一進站就播，可拖曳、可縮小　IG @hsin.0210　路過記得去留言板簽到喔</span>
 </div></div>
 
 <header>
@@ -230,17 +275,6 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:26px 16px 10px;
       <button class="chip" data-cat="生活" aria-pressed="false">生活</button>
     </div>
     <div id="posts"></div>
-    <div class="card" style="margin-top:16px">
-      <h2 class="widget-title">♪ 音樂盒 · 站長歌單</h2>
-      <p class="note" style="margin-top:0">站長的 19 首歌單，官方串流嵌入、站內直接播不跳轉。一進站就自動播放；若瀏覽器擋下自動播放，點畫面任何一處就會立刻開始。也可以點「▶ 站內播放」換歌。</p>
-      <div class="embed-wrap">
-        <div class="embed-frame" id="embed-frame">
-          <div class="embed-empty" id="embed-empty">♪ 音樂載入中…<br />若沒聲音，點畫面任何一處就會開始播</div>
-        </div>
-        <p class="embed-src" id="embed-src" hidden></p>
-      </div>
-      <ol class="tracks" id="tracks"></ol>
-    </div>
   </section>
 
   <!-- 相簿 -->
@@ -322,6 +356,41 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:26px 16px 10px;
 </div>
 
 <footer class="mono">© 2026 HSIN.0210 · Explore · Savor · Discipline<br />無名小站網頁版 · 內容由站長隨時更新</footer>
+
+<!-- 子母畫面音樂盒：一進站浮在右下角，可拖曳、縮小、展開歌單 -->
+<div class="pip" id="pip" role="region" aria-label="音樂盒子母畫面">
+  <div class="pip-head" id="pip-drag" title="拖曳移動音樂盒">
+    <span class="pip-title"><span class="dot" aria-hidden="true"></span>♪ 音樂盒</span>
+    <span class="spacer"></span>
+    <button type="button" class="pip-icon-btn" id="pip-list-btn" aria-expanded="false" aria-controls="pip-list">歌單</button>
+    <button type="button" class="pip-icon-btn" id="pip-min-btn" aria-label="縮小音樂盒成圓鈕">縮小</button>
+  </div>
+  <div class="pip-embed" id="pip-embed">
+    <div class="embed-slot" id="yt-wrap" hidden></div>
+    <div class="embed-slot" id="sp-wrap" hidden></div>
+    <div class="embed-empty" id="embed-empty">♪ 音樂載入中…<br />若沒聲音，點畫面任何一處就會開始播</div>
+  </div>
+  <div class="pip-bar">
+    <div class="pip-now">
+      <div class="pip-track-name" id="pip-track-name">音樂盒載入中…</div>
+      <div class="pip-track-src" id="pip-track-src">一進站就自動播；被瀏覽器擋下時，點畫面任何一處開始</div>
+    </div>
+    <div class="pip-controls">
+      <button type="button" class="pip-ctl" id="btn-prev" aria-label="上一首">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zM18 6l-8.5 6L18 18z"/></svg></button>
+      <button type="button" class="pip-ctl main" id="btn-play" aria-label="播放">
+        <svg viewBox="0 0 24 24" aria-hidden="true" id="btn-play-icon"><path d="M8 5v14l11-7z"/></svg></button>
+      <button type="button" class="pip-ctl" id="btn-next" aria-label="下一首">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6h2v12h-2zM6 6l8.5 6L6 18z"/></svg></button>
+    </div>
+  </div>
+  <div class="pip-list" id="pip-list" hidden>
+    <ol class="tracks" id="tracks"></ol>
+  </div>
+</div>
+<button type="button" class="pip-ball" id="pip-ball" hidden aria-label="展開音樂盒">
+  <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</button>
 
 <dialog id="lock-dialog" aria-label="上鎖相簿密碼">
   <h3>🔒 小八的秘密相簿</h3>
@@ -433,40 +502,69 @@ $$(".chip").forEach(function(c){c.addEventListener("click",function(){
   renderPosts();});});
 renderPosts();
 
-/* tracks：官方串流嵌入，站內播放不跳轉 */
-var curTrack=-1;
+/* tracks：子母畫面音樂盒，官方串流嵌入小窗內播不跳轉 */
+var pip=$("#pip"),ball=$("#pip-ball");
+var curTrack=-1,isPlaying=false,everPlayed=false,userChose=false,autoStarted=false,gestureStarted=false;
+var mode=null; /* yt / sp / plain-yt / plain-sp */
+var ytPlayer=null,ytReady=false,spApi=null,spController=null;
+function playable(i){var tr=TRACKS[i];return !!(tr&&(tr.yt||tr.sp));}
+function stepIndex(from,dir){
+  var n=TRACKS.length;
+  for(var k=0;k<n;k++){
+    var i=((from+dir*k)%n+n)%n;
+    if(playable(i))return i;
+  }
+  return -1;
+}
 function trackUrl(tr){
   return tr.yt?"https://www.youtube.com/watch?v="+tr.yt
               :"https://open.spotify.com/track/"+tr.sp;
 }
 function renderTracks(){
   $("#tracks").innerHTML=TRACKS.map(function(tr,i){
-    var playable=!!(tr.yt||tr.sp);
-    return '<li'+(i===curTrack?' class="active"':"")+'>'
+    var ok=playable(i);
+    return '<li'+(i===curTrack?' class="active"':"")+(ok?' data-row="'+i+'"':"")+'>'
       +'<span class="no mono">'+String(i+1).padStart(2,"0")+'</span>'
       +'<span class="tname">'+esc(tr.t)
-      +'<span class="src">'+(playable?esc(tr.label):"官方來源待補")+'</span></span>'
-      +(playable
+      +'<span class="src">'+(ok?esc(tr.label):"官方來源待補")+'</span></span>'
+      +(ok
         ?'<button type="button" class="play-track" data-play="'+i+'" aria-pressed="'+(i===curTrack)+'" aria-label="站內播放 '+esc(tr.t)+'">'
-          +(i===curTrack?"♪ 播放中":"▶ 站內播放")+'</button>'
+          +((i===curTrack&&isPlaying)?"♪":"▶")+'</button>'
         :'<span class="pending">待補</span>')
       +'</li>';
   }).join("");
+}
+$("#tracks").addEventListener("click",function(e){
+  var row=e.target.closest?e.target.closest("[data-row]"):null;
+  if(row)playTrack(+row.dataset.row);
+});
+function setPlaying(v){
+  isPlaying=v;
+  if(v)everPlayed=true;
+  pip.classList.toggle("playing",v);
+  ball.classList.toggle("playing",v);
+  $("#btn-play").setAttribute("aria-label",v?"暫停":"播放");
+  $("#btn-play-icon").innerHTML=v
+    ?'<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>'
+    :'<path d="M8 5v14l11-7z"/>';
   $$("[data-play]",$("#tracks")).forEach(function(b){
-    b.addEventListener("click",function(){playTrack(+b.dataset.play);});
+    b.textContent=(+b.dataset.play===curTrack&&v)?"♪":"▶";
   });
 }
-var ytPlayer=null,ytReady=false,ytPlaying=false,ytEverPlayed=false,gestureStarted=false,userChose=false,autoStarted=false;
-function setSrc(tr,note){
-  var src=$("#embed-src");src.hidden=false;
-  src.innerHTML="♪ "+esc(note||"正在播")+"："+esc(tr.t)+" · 來源 "
-    +'<a href="'+trackUrl(tr)+'" target="_blank" rel="noopener">'+esc(tr.label)+" ↗</a>"
-    +(tr.sp?"（Spotify 嵌入若未自動播放，點播放器裡的 ▶ 即可）":"");
+function setNow(tr){
+  $("#pip-track-name").textContent=tr.t;
+  $("#pip-track-src").innerHTML="來源 "
+    +'<a href="'+trackUrl(tr)+'" target="_blank" rel="noopener">'+esc(tr.label)+" ↗</a>";
 }
-function plainFrame(tr){
-  var frame=$("#embed-frame");
-  frame.className="embed-frame"+(tr.sp?" sp":"");
-  frame.innerHTML="";
+function showEmbed(kind){
+  $("#embed-empty").hidden=true;
+  $("#yt-wrap").hidden=kind!=="yt";
+  $("#sp-wrap").hidden=kind!=="sp";
+  $("#pip-embed").classList.toggle("sp",kind==="sp");
+}
+function plainFrame(kind,tr){
+  var wrap=kind==="yt"?$("#yt-wrap"):$("#sp-wrap");
+  wrap.innerHTML="";
   var f=document.createElement("iframe");
   f.title=tr.t+"（"+tr.label+"）";f.loading="lazy";f.referrerPolicy="no-referrer";
   f.setAttribute("sandbox","allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox");
@@ -477,62 +575,204 @@ function plainFrame(tr){
     f.src="https://open.spotify.com/embed/track/"+tr.sp;
     f.allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
   }
-  frame.appendChild(f);
+  wrap.appendChild(f);
 }
 function ytPlay(tr){
-  var frame=$("#embed-frame");
-  frame.className="embed-frame";
-  if(ytPlayer&&ytReady){ytPlayer.loadVideoById(tr.yt);return;}
-  frame.innerHTML='<div id="yt-player" style="position:absolute;inset:0"></div>';
-  ytPlayer=new YT.Player("yt-player",{
-    host:"https://www.youtube-nocookie.com",
-    videoId:tr.yt,
-    playerVars:{autoplay:1,playsinline:1,rel:0},
-    events:{
-      onReady:function(e){ytReady=true;
-        var f=e.target.getIframe();
-        f.setAttribute("sandbox","allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox");
-        f.setAttribute("allow","autoplay; encrypted-media; picture-in-picture; fullscreen");
-        e.target.playVideo();},
-      onStateChange:function(e){ytPlaying=(e.data===YT.PlayerState.PLAYING);if(ytPlaying)ytEverPlayed=true;}
-    }
-  });
+  showEmbed("yt");
+  if(ytPlayer&&ytReady){mode="yt";ytPlayer.loadVideoById(tr.yt);return;}
+  if(ytPlayer){mode="yt";return;} /* 建立中，onReady 會播目前這首 */
+  if(window.YT&&YT.Player){
+    mode="yt";
+    $("#yt-wrap").innerHTML='<div id="yt-player" style="position:absolute;inset:0"></div>';
+    ytPlayer=new YT.Player("yt-player",{
+      host:"https://www.youtube-nocookie.com",
+      videoId:tr.yt,
+      playerVars:{autoplay:1,playsinline:1,rel:0},
+      events:{
+        onReady:function(e){ytReady=true;
+          var f=e.target.getIframe();
+          f.setAttribute("sandbox","allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox");
+          f.setAttribute("allow","autoplay; encrypted-media; picture-in-picture; fullscreen");
+          if(mode==="yt"&&curTrack>=0&&TRACKS[curTrack].yt){
+            e.target.loadVideoById(TRACKS[curTrack].yt);
+          }},
+        onStateChange:function(e){
+          if(mode!=="yt")return;
+          if(e.data===YT.PlayerState.PLAYING)setPlaying(true);
+          else if(e.data===YT.PlayerState.PAUSED)setPlaying(false);
+          else if(e.data===YT.PlayerState.ENDED){setPlaying(false);stepTrack(1);}
+        }
+      }
+    });
+  }else{
+    mode="plain-yt";plainFrame("yt",tr);
+  }
+}
+function spPlay(tr){
+  showEmbed("sp");
+  if(spController){
+    mode="sp";
+    spController.loadUri("spotify:track:"+tr.sp);
+    spController.play();
+    return;
+  }
+  if(spApi){
+    mode="sp";
+    $("#sp-wrap").innerHTML='<div id="sp-embed"></div>';
+    spApi.createController($("#sp-embed"),
+      {width:"100%",height:152,uri:"spotify:track:"+tr.sp},
+      function(c){
+        spController=c;
+        c.addListener("playback_update",function(e){
+          if(mode==="sp")setPlaying(!e.data.isPaused);
+        });
+        if(mode==="sp"&&curTrack>=0&&TRACKS[curTrack].sp){
+          c.loadUri("spotify:track:"+TRACKS[curTrack].sp);
+          c.play();
+        }
+      });
+    return;
+  }
+  mode="plain-sp";plainFrame("sp",tr);
+}
+function pauseCurrent(){
+  if(mode==="yt"&&ytPlayer&&ytReady)ytPlayer.pauseVideo();
+  else if(mode==="sp"&&spController){
+    if(spController.pause)spController.pause();else spController.togglePlay();
+  }
+  else if(mode==="plain-yt")$("#yt-wrap").innerHTML="";
+  else if(mode==="plain-sp")$("#sp-wrap").innerHTML="";
+  setPlaying(false);
+}
+function resumeCurrent(){
+  if(curTrack<0)return;
+  if(mode==="yt"&&ytPlayer&&ytReady)ytPlayer.playVideo();
+  else if(mode==="sp"&&spController)spController.play();
+  else playTrack(curTrack,{force:true});
 }
 function playTrack(i,opts){
   opts=opts||{};
-  var tr=TRACKS[i];if(!tr||!(tr.yt||tr.sp))return;
+  var tr=TRACKS[i];
+  if(!playable(i))return;
   if(!opts.auto)userChose=true;
-  curTrack=i;renderTracks();
-  if(tr.yt&&window.YT&&YT.Player){ytPlay(tr);}
-  else{ytPlayer=null;ytReady=false;ytPlaying=false;plainFrame(tr);}
-  setSrc(tr,opts.auto?"進站自動播放":"正在播");
-  if(opts.scroll!==false)$("#embed-frame").scrollIntoView({behavior:"smooth",block:"nearest"});
+  if(i===curTrack&&!opts.force){togglePlay();return;}
+  if(tr.yt&&mode==="sp"&&spController&&spController.pause)spController.pause();
+  if(tr.sp&&mode==="yt"&&ytPlayer&&ytReady)ytPlayer.pauseVideo();
+  curTrack=i;renderTracks();setNow(tr);
+  if(tr.yt)ytPlay(tr);else spPlay(tr);
 }
-function autoPlay(){
-  if(autoStarted)return;autoStarted=true;
-  var i=TRACKS.findIndex(function(t){return !!t.yt;});
-  if(i<0)i=0;
-  playTrack(i,{auto:true,scroll:false});
+function togglePlay(){
+  if(curTrack<0){var i=stepIndex(0,1);if(i>=0)playTrack(i);return;}
+  userChose=true;
+  if(isPlaying)pauseCurrent();else resumeCurrent();
 }
-/* 載入 YouTube IFrame API 偵測是否真的播起來；載不到就用一般嵌入 */
-(function(){
-  var tag=document.createElement("script");
-  tag.src="https://www.youtube.com/iframe_api";
-  tag.onerror=function(){autoPlay();};
-  document.head.appendChild(tag);
-  window.onYouTubeIframeAPIReady=function(){autoPlay();};
-  setTimeout(function(){if(!autoStarted)autoPlay();},3500);
-})();
-/* 瀏覽器擋自動播放時：第一次點按／按鍵 anywhere 立即開始 */
-function firstGesture(e){
-  if(userChose)return;
-  if(e.target&&e.target.closest&&e.target.closest("[data-play]"))return;
-  if(ytEverPlayed||gestureStarted)return;
-  if(ytPlayer&&ytReady){
-    if(!ytPlaying){gestureStarted=true;ytPlayer.playVideo();}
-  }else if(autoStarted&&curTrack>=0){
-    gestureStarted=true;playTrack(curTrack,{auto:true,scroll:false});
+function stepTrack(dir){
+  var i=stepIndex(curTrack+dir,dir);
+  if(i>=0)playTrack(i,{force:i===curTrack});
+}
+$("#btn-play").addEventListener("click",togglePlay);
+$("#btn-next").addEventListener("click",function(){stepTrack(1);});
+$("#btn-prev").addEventListener("click",function(){stepTrack(-1);});
+
+/* 展開／收合完整歌單 */
+$("#pip-list-btn").addEventListener("click",function(){
+  var list=$("#pip-list"),open=list.hidden;
+  list.hidden=!open;
+  this.setAttribute("aria-expanded",open?"true":"false");
+  if(pip.style.left){
+    var r=pip.getBoundingClientRect();
+    clampPos(pip,r.left,r.top);
   }
+});
+
+/* 拖曳、縮小成圓鈕、點圓鈕展開 */
+function clampPos(el,x,y){
+  x=Math.max(8,Math.min(x,window.innerWidth-el.offsetWidth-8));
+  y=Math.max(8,Math.min(y,window.innerHeight-el.offsetHeight-8));
+  el.style.left=x+"px";el.style.top=y+"px";
+  el.style.right="auto";el.style.bottom="auto";
+}
+function makeDrag(el,handle,onTap){
+  var sx=0,sy=0,ox=0,oy=0,dragging=false,moved=false;
+  handle.addEventListener("pointerdown",function(e){
+    if(handle!==el&&e.target.closest&&e.target.closest("button"))return;
+    var r=el.getBoundingClientRect();
+    sx=e.clientX;sy=e.clientY;ox=r.left;oy=r.top;dragging=true;moved=false;
+    try{handle.setPointerCapture(e.pointerId);}catch(err){}
+  });
+  handle.addEventListener("pointermove",function(e){
+    if(!dragging)return;
+    var dx=e.clientX-sx,dy=e.clientY-sy;
+    if(Math.abs(dx)+Math.abs(dy)>6)moved=true;
+    if(moved)clampPos(el,ox+dx,oy+dy);
+  });
+  function end(){
+    if(!dragging)return;
+    dragging=false;
+    if(onTap)onTap(moved);
+  }
+  handle.addEventListener("pointerup",end);
+  handle.addEventListener("pointercancel",function(){dragging=false;});
+}
+makeDrag(pip,$("#pip-drag"),null);
+var suppressBallClick=false;
+makeDrag(ball,ball,function(moved){
+  suppressBallClick=true;
+  if(!moved)expandPip();
+});
+ball.addEventListener("click",function(){
+  if(suppressBallClick){suppressBallClick=false;return;}
+  expandPip(); /* 鍵盤 Enter／Space */
+});
+function minimizePip(){
+  var r=pip.getBoundingClientRect();
+  pip.hidden=true;ball.hidden=false;
+  clampPos(ball,r.right-ball.offsetWidth,r.bottom-ball.offsetHeight);
+  ball.focus({preventScroll:true});
+}
+function expandPip(){
+  var r=ball.getBoundingClientRect();
+  ball.hidden=true;pip.hidden=false;
+  clampPos(pip,r.right-pip.offsetWidth,r.bottom-pip.offsetHeight);
+}
+$("#pip-min-btn").addEventListener("click",minimizePip);
+window.addEventListener("resize",function(){
+  [pip,ball].forEach(function(el){
+    if(!el.hidden&&el.style.left){
+      var r=el.getBoundingClientRect();
+      clampPos(el,r.left,r.top);
+    }
+  });
+});
+
+/* 進站自動播放：載入官方 API 偵測是否真的播起來，載不到就用一般嵌入 */
+function autoPlay(){
+  if(autoStarted||userChose)return;
+  autoStarted=true;
+  var i=TRACKS.findIndex(function(t){return !!t.yt;});
+  if(i<0)i=stepIndex(0,1);
+  if(i>=0)playTrack(i,{auto:true});
+}
+(function(){
+  window.onYouTubeIframeAPIReady=function(){autoPlay();};
+  window.onSpotifyIframeApiReady=function(api){spApi=api;};
+  var yt=document.createElement("script");
+  yt.src="https://www.youtube.com/iframe_api";
+  yt.onerror=function(){autoPlay();};
+  document.head.appendChild(yt);
+  var sp=document.createElement("script");
+  sp.src="https://open.spotify.com/embed/iframe-api/v1";
+  sp.async=true;
+  document.head.appendChild(sp);
+  setTimeout(autoPlay,3500);
+})();
+/* 瀏覽器擋自動播放時：第一次點按／按鍵 anywhere（小窗外）立即開始 */
+function firstGesture(e){
+  if(everPlayed||gestureStarted||userChose)return;
+  if(e.target&&e.target.closest&&e.target.closest("#pip,#pip-ball"))return;
+  gestureStarted=true;
+  if(curTrack<0){autoStarted=true;var i=stepIndex(0,1);if(i>=0)playTrack(i,{auto:true});}
+  else resumeCurrent();
 }
 document.addEventListener("pointerdown",firstGesture);
 document.addEventListener("keydown",firstGesture);
